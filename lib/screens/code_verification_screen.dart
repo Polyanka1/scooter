@@ -19,7 +19,9 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
   void initState() {
     super.initState();
     _setupFocusListeners();
-    _sendVerificationCode();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _sendVerificationCode();
+    });
   }
 
   void _setupFocusListeners() {
@@ -33,11 +35,8 @@ class _CodeVerificationScreenState extends State<CodeVerificationScreen> {
   }
 
   Future<void> _sendVerificationCode() async {
-    print('Отправка кода на номер: ${widget.phoneNumber}');
-
+    if (!mounted) return;
     try {
-      // Заглушка - здесь будет вызов вашего бэкенда
-      // await AuthService.sendVerificationCode(widget.phoneNumber);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Код отправлен на ${widget.phoneNumber}')),
       );
